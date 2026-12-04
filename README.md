@@ -43,6 +43,18 @@ below).
 > Claude Code plugin route (`/plugin install hyperboreas@hyperboreas`) - on Codex,
 > Gemini CLI, and Cursor you get the skill without Ophelia.
 
+### Ophelia alone
+
+If someone only wants the builder agent and not the skill, one command:
+
+```bash
+npx . --agent-only          # or: node bin/install.js --agent-only
+```
+
+It installs `agents/ophelia.md` only, into the same OpenCode config directory,
+with the same rules: it refuses to overwrite (exit `2`, then `--force` with a
+`.bak`), and `--verify` / `--uninstall` work on that scope too.
+
 ## Codex
 
 Two routes; both end up with a `hyperboreas` skill Codex can invoke explicitly

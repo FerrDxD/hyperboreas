@@ -43,6 +43,7 @@
   ],
   "scripts": {
     "install:local": "node bin/install.js",
+    "install:agent": "node bin/install.js --agent-only",
     "verify": "node bin/install.js --verify",
     "uninstall": "node bin/install.js --uninstall",
     "dry": "node bin/install.js --dry-run",
