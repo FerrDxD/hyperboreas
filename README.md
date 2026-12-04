@@ -180,6 +180,8 @@ report template.
 
 ## Repository layout
 
+[![Architecture diagram of ferrdxd/hyperboreas](https://gitdiagram.com/ferrdxd/hyperboreas/diagram.png)](https://gitdiagram.com/ferrdxd/hyperboreas?utm_source=readme&utm_medium=picture)
+
 ```
 skills/hyperboreas/SKILL.md          the skill (Agent Skills format)
 skills/hyperboreas/references/       tokens · components · page-assembly · verification · commands
