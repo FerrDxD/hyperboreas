@@ -39,6 +39,7 @@
     "assets",
     "plugin.json",
     "README.md",
+    "CONTRIBUTING.md",
     "LICENSE"
   ],
   "scripts": {
