@@ -1,0 +1,29 @@
+{
+  "name": "hyperboreas",
+  "version": "1.0.0",
+  "description": "Build, rebuild, and audit FigCraft UIs with an atomic-design system: foundation tokens, real components, page assembly, light/dark themes, and a verification gate.",
+  "author": {
+    "name": "Maulana Ferdi",
+    "url": "https://github.com/FerrDxD"
+  },
+  "homepage": "https://github.com/FerrDxD/hyperboreas",
+  "repository": "https://github.com/FerrDxD/hyperboreas",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "hyperboreas",
+    "shortDescription": "Atomic-design build system for FigCraft.",
+    "longDescription": "Build, rebuild, and audit FigCraft UIs with an atomic-design system: foundation tokens, real components, page assembly, light/dark themes, and a verification gate.",
+    "developerName": "Maulana Ferdi",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Build this screen in FigCraft following hyperboreas",
+      "Audit this FigCraft page and fix the findings"
+    ]
+  }
+}

@@ -5,9 +5,9 @@ tokens → components → page, with light/dark themes, real components, and a
 verification gate that runs before the work may be called done.
 
 One `SKILL.md` plus its references. It installs into Claude Code, OpenCode,
-Cursor, Codex, and 70+ other agents through the open
-[skills CLI](https://github.com/vercel-labs/skills), or as a native Claude Code
-plugin.
+Cursor, **Codex**, **Gemini CLI**, and 70+ other agents through the open
+[skills CLI](https://github.com/vercel-labs/skills), or as a native plugin
+where the tool supports one.
 
 ## Quick start — any agent
 
@@ -23,14 +23,71 @@ By default the skill is installed into the current project. Add `-g` to install
 it globally, or `-a <agent>` to target one agent:
 
 ```bash
-npx skills add FerrDxD/hyperboreas -a claude-code
-npx skills add FerrDxD/hyperboreas -a opencode
-npx skills add FerrDxD/hyperboreas -a cursor
+npx skills add FerrDxD/hyperboreas -a codex         # Codex       → .agents/skills/
+npx skills add FerrDxD/hyperboreas -a gemini-cli    # Gemini CLI  → .agents/skills/ (alias of .gemini/skills/)
+npx skills add FerrDxD/hyperboreas -a opencode      # OpenCode    → .agents/skills/
+npx skills add FerrDxD/hyperboreas -a claude-code   # Claude Code → .claude/skills/
+npx skills add FerrDxD/hyperboreas -a cursor        # Cursor      → .agents/skills/
 ```
 
 The CLI copies the whole skill folder, so `references/` travels with `SKILL.md`.
-It installs the **skill**; the Ophelia agent is installed by the Claude Code
-plugin or the OpenCode installer below.
+It installs the **skill**; agent profiles such as Ophelia are separate (see
+below).
+
+## Codex
+
+Two routes; both end up with a `hyperboreas` skill Codex can invoke explicitly
+(`$hyperboreas` / `/skills`) or implicitly.
+
+**1. Skills CLI:**
+
+```bash
+npx skills add FerrDxD/hyperboreas -a codex
+```
+
+Copies `skills/hyperboreas/` into `.agents/skills/` (repo) or `~/.agents/skills/`
+(global with `-g`). Codex also scans `.agents/skills` up to the repo root. Codex
+detects changes automatically; restart if it does not appear. You can also use
+Codex's built-in `$skill-installer`, pointing it at this repo.
+
+**2. Native Codex plugin:**
+
+The repo ships Codex plugin manifests matching the Codex plugin format:
+
+- `.codex-plugin/plugin.json`
+- `.agents/plugins/marketplace.json`
+
+Codex consumes `skills/` directly. Add the repo as a Codex plugin from your
+universal plugin directory / local source per Codex docs.
+
+**FigCraft MCP:** the skill drives FigCraft tools, so register the `figcraft`
+MCP server in Codex (`~/.codex/config.toml`) — see Requirements.
+
+## Gemini CLI
+
+Gemini CLI follows the same open Agent Skills standard. Two routes:
+
+**1. Skills CLI:**
+
+```bash
+npx skills add FerrDxD/hyperboreas -a gemini-cli
+```
+
+**2. Gemini-native:**
+
+```bash
+gemini skills install https://github.com/FerrDxD/hyperboreas.git --path skills/hyperboreas --consent
+gemini skills list            # or /skills list inside a session; /skills reload to rescan
+```
+
+Discovery: workspace `.gemini/skills/` or `.agents/skills/`, user
+`~/.gemini/skills/` or `~/.agents/skills/` (`.agents/skills` wins on ties);
+`.agents/skills` alias is shared across tools. When Gemini's description matches
+your task it calls `activate_skill` (with a consent prompt) and injects
+`SKILL.md` + the `references/`.
+
+**FigCraft MCP:** register the `figcraft` MCP server (`127.0.0.1:7979`) in
+Gemini CLI settings (or a Gemini extension `mcpServers`) — see Requirements.
 
 ## Claude Code — native plugin
 
@@ -39,7 +96,8 @@ plugin or the OpenCode installer below.
 /plugin install hyperboreas@hyperboreas
 ```
 
-The plugin ships the `hyperboreas` skill and the `ophelia` builder agent.
+The plugin ships the `hyperboreas` skill and the `ophelia` builder agent. (You
+can also `npx skills add FerrDxD/hyperboreas -a claude-code`.)
 
 ## OpenCode — bundled installer
 
@@ -72,17 +130,19 @@ node bin/install.js --uninstall --dest /tmp/opencode-test
 The destination is `$OPENCODE_CONFIG_DIR` when set, else
 `$XDG_CONFIG_HOME/opencode`, else `~/.config/opencode` — the same layout on
 Windows and Unix. After installing, reload: OpenCode picks skills up live, and
-a newly added agent may need `/reload` before it appears in the agent list.
+a newly added agent may need `/reload` before it appears in the agent list. Or
+`npx skills add FerrDxD/hyperboreas -a opencode`.
 
 ## Manual install
 
-Copy `skills/hyperboreas/` into the skills directory your agent reads. The two
-common global locations:
+Copy `skills/hyperboreas/` into the skills directory your agent reads:
 
-| Agent | Destination |
+| Agent | Global location |
 |---|---|
 | Claude Code | `~/.claude/skills/hyperboreas/` |
 | OpenCode | `~/.config/opencode/skills/hyperboreas/` |
+| **Codex** | `~/.agents/skills/hyperboreas/` (or repo `.agents/skills/`) |
+| **Gemini CLI** | `~/.gemini/skills/hyperboreas/` or `~/.agents/skills/hyperboreas/` (or workspace `.gemini/skills/`, `.agents/skills/`) |
 
 For any other agent, prefer `npx skills add` — it knows the right path.
 
@@ -90,10 +150,13 @@ For any other agent, prefer `npx skills add` — it knows the right path.
 
 - **FigCraft** desktop app running with its MCP server attached (default
   `http://127.0.0.1:7979`). The skill drives FigCraft tools; without them it has
-  nothing to build with.
-- Node ≥ 22.20 for `npx skills`; Node ≥ 16 for the bundled installer.
+  nothing to build with. The skill itself installs without FigCraft, but builds
+  need it. Register the `figcraft` MCP server in your agent (OpenCode/Codex/
+  Gemini/Claude Code MCP config).
+- Node ≥ 22.20 for `npx skills`; Node ≥ 16 for the bundled installer; `git` for
+  native `gemini skills install` / plugin sources.
 - The installer has no dependencies, no network access, and no postinstall
-  script.
+  script. The standards-compliant skill needs no agent-specific fields.
 
 ## What the skill contains
 
@@ -118,6 +181,8 @@ skills/hyperboreas/SKILL.md          the skill (Agent Skills format)
 skills/hyperboreas/references/       tokens · components · page-assembly · verification · commands
 agents/ophelia.md                    the builder agent (OpenCode + Claude Code plugin)
 .claude-plugin/                      Claude Code marketplace + plugin manifests
+.codex-plugin/plugin.json            Codex plugin manifest
+.agents/plugins/marketplace.json     Codex marketplace registration
 plugin.json                          root plugin manifest for other plugin hosts
 bin/install.js                       OpenCode installer
 ```

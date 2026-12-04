@@ -1,7 +1,7 @@
 {
   "name": "hyperboreas",
   "version": "1.0.0",
-  "description": "hyperboreas — an Agent Skill that builds, rebuilds, and audits FigCraft UIs with an atomic-design system, plus the Ophelia builder agent. Installable into Claude Code, OpenCode, Cursor, Codex, and 70+ agents.",
+  "description": "hyperboreas — an Agent Skill that builds, rebuilds, and audits FigCraft UIs with an atomic-design system, plus the Ophelia builder agent. Installable into Claude Code, OpenCode, Cursor, Codex, Gemini CLI, and 70+ agents.",
   "keywords": [
     "agent-skills",
     "skills",
@@ -9,6 +9,8 @@
     "opencode",
     "cursor",
     "codex",
+    "gemini",
+    "gemini-cli",
     "figcraft",
     "design-system",
     "atomic-design",
@@ -32,6 +34,8 @@
     "skills",
     "agents",
     ".claude-plugin",
+    ".codex-plugin",
+    ".agents",
     "plugin.json",
     "README.md",
     "LICENSE"

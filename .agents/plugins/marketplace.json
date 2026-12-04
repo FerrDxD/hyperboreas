@@ -1,0 +1,22 @@
+{
+  "name": "hyperboreas",
+  "interface": {
+    "displayName": "hyperboreas"
+  },
+  "plugins": [
+    {
+      "name": "hyperboreas",
+      "version": "1.0.0",
+      "description": "Build, rebuild, and audit FigCraft UIs with an atomic-design system: foundation tokens, real components, page assembly, light/dark themes, and a verification gate.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
