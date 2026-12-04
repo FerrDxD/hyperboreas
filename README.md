@@ -9,6 +9,10 @@ Cursor, **Codex**, **Gemini CLI**, and 70+ other agents through the open
 [skills CLI](https://github.com/vercel-labs/skills), or as a native plugin
 where the tool supports one.
 
+<div align="center">
+  <img src="assets/hyperboreas-banner.png" width="100%" alt="Hyperboreas — Atomic Design System for AI Agents" />
+</div>
+
 ## Quick start — any agent
 
 Requires Node.js 22.20+ for the `skills` CLI. Run from your project:
@@ -188,6 +192,7 @@ plugin.json                          root plugin manifest for other plugin hosts
 .agents/plugins/marketplace.json     Codex marketplace registration
 package.json                         npm metadata: version, keywords, packed files
 README.md                            install guides for every agent (this file)
+assets/hyperboreas-banner.png        README banner (tokens → components → pages)
 CONTRIBUTING.md                      setup, skill authoring rules, versioning, PR checks
 LICENSE                              Apache-2.0
 .gitignore                           build artefacts, editor/OS files

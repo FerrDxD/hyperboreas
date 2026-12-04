@@ -36,6 +36,7 @@
     ".claude-plugin",
     ".codex-plugin",
     ".agents",
+    "assets",
     "plugin.json",
     "README.md",
     "LICENSE"
