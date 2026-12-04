@@ -1,16 +1,29 @@
 {
-  "name": "opencode-hyperboreas",
+  "name": "hyperboreas",
   "version": "1.0.0",
-  "description": "hyperboreas — FigCraft atomic-design build system (skill) plus the Ophelia builder agent, installable into an OpenCode config directory",
+  "description": "hyperboreas — an Agent Skill that builds, rebuilds, and audits FigCraft UIs with an atomic-design system, plus the Ophelia builder agent. Installable into Claude Code, OpenCode, Cursor, Codex, and 70+ agents.",
   "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
     "opencode",
-    "skill",
-    "agent",
+    "cursor",
+    "codex",
     "figcraft",
     "design-system",
+    "atomic-design",
     "ui"
   ],
   "license": "Apache-2.0",
+  "author": "Maulana Ferdi",
+  "homepage": "https://github.com/FerrDxD/hyperboreas",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FerrDxD/hyperboreas.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FerrDxD/hyperboreas/issues"
+  },
   "bin": {
     "hyperboreas-install": "bin/install.js"
   },
@@ -18,6 +31,8 @@
     "bin/install.js",
     "skills",
     "agents",
+    ".claude-plugin",
+    "plugin.json",
     "README.md",
     "LICENSE"
   ],

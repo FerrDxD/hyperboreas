@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "hyperboreas",
+  "description": "Atomic-design build system for FigCraft — foundation tokens, components, pages, light/dark themes, and a verification gate.",
+  "owner": {
+    "name": "Maulana Ferdi",
+    "url": "https://github.com/FerrDxD"
+  },
+  "plugins": [
+    {
+      "name": "hyperboreas",
+      "version": "1.0.0",
+      "source": {
+        "source": "github",
+        "repo": "FerrDxD/hyperboreas"
+      },
+      "description": "Build, rebuild, and audit FigCraft UIs with an atomic-design system: foundation tokens, real components, page assembly, light/dark themes, and a verification gate.",
+      "homepage": "https://github.com/FerrDxD/hyperboreas",
+      "license": "Apache-2.0",
+      "keywords": [
+        "skills",
+        "agent-skills",
+        "figcraft",
+        "design-system",
+        "atomic-design",
+        "ui"
+      ]
+    }
+  ]
+}

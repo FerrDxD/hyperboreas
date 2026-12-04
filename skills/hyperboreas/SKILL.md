@@ -1,6 +1,18 @@
 ---
 name: hyperboreas
-description: Use when building, rebuilding, or auditing a UI in FigCraft from a brief, reference image, instruction, or HTML — pages, screens, design systems, or components. Also use when FigCraft output comes back messy: overlapping text, absolutely positioned layers, duplicated buttons, missing dark/light tokens, or a layout that breaks when copy changes.
+description: >-
+  Builds, rebuilds, and audits UIs in FigCraft with an atomic-design system:
+  foundation tokens, real components, page assembly, light/dark themes, and a
+  verification gate. Use when building, rebuilding, or auditing a UI in FigCraft
+  from a brief, reference image, instruction, or HTML — pages, screens, design
+  systems, or components. Also use when FigCraft output comes back messy:
+  overlapping text, absolutely positioned layers, duplicated buttons, missing
+  dark/light tokens, or a layout that breaks when copy changes.
+license: Apache-2.0
+compatibility: Requires the FigCraft desktop app with its MCP server (127.0.0.1:7979 by default) and an agent that can call FigCraft tools.
+metadata:
+  author: Maulana Ferdi
+  version: "1.0.0"
 ---
 
 # Hyperboreas

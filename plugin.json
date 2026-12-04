@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hyperboreas",
+  "version": "1.0.0",
+  "description": "Build, rebuild, and audit FigCraft UIs with an atomic-design system: foundation tokens, real components, page assembly, light/dark themes, and a verification gate.",
+  "author": {
+    "name": "Maulana Ferdi",
+    "url": "https://github.com/FerrDxD"
+  },
+  "homepage": "https://github.com/FerrDxD/hyperboreas",
+  "repository": "https://github.com/FerrDxD/hyperboreas",
+  "license": "Apache-2.0",
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "figcraft",
+    "design-system",
+    "atomic-design",
+    "ui"
+  ]
+}
