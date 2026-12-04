@@ -180,11 +180,18 @@ report template.
 skills/hyperboreas/SKILL.md          the skill (Agent Skills format)
 skills/hyperboreas/references/       tokens · components · page-assembly · verification · commands
 agents/ophelia.md                    the builder agent (OpenCode + Claude Code plugin)
-.claude-plugin/                      Claude Code marketplace + plugin manifests
+bin/install.js                       OpenCode installer (no dependencies)
+plugin.json                          root plugin manifest for other plugin hosts
+.claude-plugin/marketplace.json      Claude Code marketplace manifest
+.claude-plugin/plugin.json           Claude Code plugin manifest
 .codex-plugin/plugin.json            Codex plugin manifest
 .agents/plugins/marketplace.json     Codex marketplace registration
-plugin.json                          root plugin manifest for other plugin hosts
-bin/install.js                       OpenCode installer
+package.json                         npm metadata: version, keywords, packed files
+README.md                            install guides for every agent (this file)
+CONTRIBUTING.md                      setup, skill authoring rules, versioning, PR checks
+LICENSE                              Apache-2.0
+.gitignore                           build artefacts, editor/OS files
+.gitattributes                       line endings (LF) + binary rules
 ```
 
 ## Verify an OpenCode install
