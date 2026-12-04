@@ -1,0 +1,34 @@
+{
+  "name": "opencode-hyperboreas",
+  "version": "1.0.0",
+  "description": "hyperboreas — FigCraft atomic-design build system (skill) plus the Ophelia builder agent, installable into an OpenCode config directory",
+  "keywords": [
+    "opencode",
+    "skill",
+    "agent",
+    "figcraft",
+    "design-system",
+    "ui"
+  ],
+  "license": "Apache-2.0",
+  "bin": {
+    "hyperboreas-install": "bin/install.js"
+  },
+  "files": [
+    "bin/install.js",
+    "skills",
+    "agents",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "install:local": "node bin/install.js",
+    "verify": "node bin/install.js --verify",
+    "uninstall": "node bin/install.js --uninstall",
+    "dry": "node bin/install.js --dry-run",
+    "test": "node bin/install.js --dry-run --dest ./.smoke"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

@@ -1,0 +1,11 @@
+﻿# build/test artefacts
+node_modules/
+.smoke/
+*.bak
+*.log
+
+# editor + OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
