@@ -38,6 +38,11 @@ The CLI copies the whole skill folder, so `references/` travels with `SKILL.md`.
 It installs the **skill**; agent profiles such as Ophelia are separate (see
 below).
 
+> **Heads up:** `npx skills add` installs the skill only. The `agents/ophelia.md`
+> builder profile travels with the OpenCode bundled installer (`npx .`) and the
+> Claude Code plugin route (`/plugin install hyperboreas@hyperboreas`) - on Codex,
+> Gemini CLI, and Cursor you get the skill without Ophelia.
+
 ## Codex
 
 Two routes; both end up with a `hyperboreas` skill Codex can invoke explicitly
