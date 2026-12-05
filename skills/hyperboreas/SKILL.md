@@ -69,6 +69,8 @@ Two clarifications that keep the rules from contradicting the recipes:
 - **Button `fill` is literal.** Both actions fill the row and end at the same edge (widths within 2px — a 1px inside border can shift the split). Hierarchy comes from `Variant`, not from width. Do not switch one button to `hug`.
 - **Badge `padding 24` is the `Stamp` size** (age-rating block). Rule 4's "padding 24" names that variant; inline chips use the spacing scale (`[8,12]`) and are the same component set with the other size. Both are one auto-layout frame; the label is never a sibling.
 
+- **`x`/`y` at the page level is not `x`/`y` inside auto-layout.** The "no manual position" rule governs the children of an auto-layout frame. A page's top-level sibling frames carry explicit positions, and two of them must never sit at the same point: a responsive set (A1-A4) goes side by side with a gap; equal-width boards go vertically. Frames left stacked at (0,0) are a defect the per-frame bounds walk cannot see - run it at the page root too when a page holds more than one frame.
+
 Two rules that follow from them:
 
 - Every repeated UI element (button, badge, input, card header) is an **instance of a component**, never a copy of raw layers.
@@ -154,7 +156,7 @@ Assemble one root vertical auto-layout frame, sections as fill-width vertical fr
 
 **The root's height is its content.** Keep `sizingV:"hug"` and call `object.resizeToFit {ids:[<rootId>]}` after the last child is placed. A fixed-height root clips whatever exceeds it — measured: 1338px of content in a 1080px frame puts the primary action off-screen.
 
-**Done when:** the page has zero children with manually set `x`/`y`, the root hugs its content, every frame height hugs its content, and every frame has an explicit fill.
+**Done when:** children of auto-layout frames carry no manual `x`/`y`; every top-level sibling frame on the page has an explicit position and no two share the same one (never two at (0,0)); the root hugs its content; every frame height hugs its content; and every frame has an explicit fill.
 
 ### 6. Verify
 

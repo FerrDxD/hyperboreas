@@ -24,6 +24,29 @@ If any answer is wrong, fix and screenshot again. One screenshot per fix cycle.
 
 ## 2. Bounds check
 
+Run it **twice** when the page holds more than one top-level frame: once rooted at each screen, and once rooted at the **page**. The second walk is the one that catches what a per-frame walk cannot: two screens left at the same (0,0), a responsive set that never got laid out, an equal-width board of sheets stacked on top of each other.
+
+```js
+// page-level siblings: every pair must be disjoint
+const page = await tools.figcraft.get_node({ id: PAGE_ID, depth: 1 });
+const kids = (page.children || []).map(c => ({ n: c.name, b: c.absoluteBounds }));
+for (let i = 0; i < kids.length; i++) {
+  for (let j = i + 1; j < kids.length; j++) {
+    const a = kids[i].b, b = kids[j].b;
+    const ox = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+    const oy = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+    if (ox > 1 && oy > 1) problems.push({
+      parent: page.name, a: kids[i].n, b: kids[j].n,
+      overlap: Math.round(Math.min(ox, oy))
+    });
+  }
+}
+```
+
+A page with a single frame needs only the first walk. A page with several needs both, and the page walk comes **first**: laying out after building is a rebuild, not a fix.
+
+The subtree walk for one screen follows:
+
 `get_node` returns `absoluteBounds`, `layout` and `sizing` per node. Read the **screen subtree**, not the document: `get_node {id:<screenFrameId>, depth:5, fields:["name","type","absoluteBounds","layout","sizing"]}`, then run one script. The command `node.get` takes `{id, fields?, outline?}` only — no `ids`, no `depth` — so a subtree read is the tool, not the command. `layout` is an **object** (`{mode:"horizontal"}`), not a string — comparing it to `"horizontal"` silently skips the check. Five fields is the budget: drop `name` and the report prints `undefined`, drop `type` and the instance-parity checks evaluate false and pass vacuously.
 
 ```js

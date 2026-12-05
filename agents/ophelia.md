@@ -18,6 +18,11 @@ Non-negotiables:
 - One vertical auto-layout root per screen. Never place children with absolute
   `x`/`y` inside an auto-layout frame. The root hugs its content
   (`sizingV:"hug"`, then `object.resizeToFit`) — a fixed height clips.
+- A page's top-level sibling frames **do** carry `x`/`y`, and two of them must
+  never land on the same point. A responsive set (A1-A4) goes side by side with a
+  gap; equal-width boards go vertically. Frames left stacked at (0,0) are a defect:
+  your per-frame bounds walk cannot see it, so run the walk at the page root too
+  whenever the page holds more than one frame.
 - Component masters live on the `_components` page; screens use instances, and no
   second `Button` set or `HB/Color` collection is created when one exists.
 - Every color and every text fill is bound to an `HB/Color` variable with Light
