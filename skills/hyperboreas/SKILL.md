@@ -70,6 +70,8 @@ Two clarifications that keep the rules from contradicting the recipes:
 - **Badge `padding 24` is the `Stamp` size** (age-rating block). Rule 4's "padding 24" names that variant; inline chips use the spacing scale (`[8,12]`) and are the same component set with the other size. Both are one auto-layout frame; the label is never a sibling.
 
 - **`x`/`y` at the page level is not `x`/`y` inside auto-layout.** The "no manual position" rule governs the children of an auto-layout frame. A page's top-level sibling frames carry explicit positions, and two of them must never sit at the same point: a responsive set (A1-A4) goes side by side with a gap; equal-width boards go vertically. Frames left stacked at (0,0) are a defect the per-frame bounds walk cannot see - run it at the page root too when a page holds more than one frame.
+- **`_components` is a page, and its masters are the siblings.** A library left with every set at the same point is the same defect wearing a different name - and it is the one an agent produces most reliably, because masters are built one call at a time and nothing ever asks where they land. Lay the library out as a grid: two columns, consistent row gaps, the column gap derived from the widest set, and a row y that follows the tallest set in the row above.
+- **Two identical instances at one point are a duplicate, not a layout problem.** Same master, same size, same box: removing one is the repair. Separating them invents a position that was never designed.
 
 Two rules that follow from them:
 

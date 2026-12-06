@@ -45,6 +45,10 @@ for (let i = 0; i < kids.length; i++) {
 
 A page with a single frame needs only the first walk. A page with several needs both, and the page walk comes **first**: laying out after building is a rebuild, not a fix.
 
+Walk the page, not only the screen. `_components` is a page: its masters are top-level siblings and follow the same rule. A library page needs its own grid decided before the second master is created, or the sets pile up at a single point.
+
+**The reparent trap.** `node.reparent {ids, parent}` moves a layer into an auto-layout parent and **re-flows it** - a deliberate corner placement becomes the next item in the stack. To keep a chosen position inside an auto-layout parent, set `absolute:true` and the `x`/`y` **in the same call**. `absolute` set on its own is accepted and changes nothing.
+
 The subtree walk for one screen follows:
 
 `get_node` returns `absoluteBounds`, `layout` and `sizing` per node. Read the **screen subtree**, not the document: `get_node {id:<screenFrameId>, depth:5, fields:["name","type","absoluteBounds","layout","sizing"]}`, then run one script. The command `node.get` takes `{id, fields?, outline?}` only — no `ids`, no `depth` — so a subtree read is the tool, not the command. `layout` is an **object** (`{mode:"horizontal"}`), not a string — comparing it to `"horizontal"` silently skips the check. Five fields is the budget: drop `name` and the report prints `undefined`, drop `type` and the instance-parity checks evaluate false and pass vacuously.

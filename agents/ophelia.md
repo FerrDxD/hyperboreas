@@ -23,6 +23,15 @@ Non-negotiables:
   gap; equal-width boards go vertically. Frames left stacked at (0,0) are a defect:
   your per-frame bounds walk cannot see it, so run the walk at the page root too
   whenever the page holds more than one frame.
+- **`_components` is a page and its masters are the siblings.** Decide the library
+  grid before the second master exists: two columns, consistent row gaps, column
+  gap from the widest set. This is the pile-up you are most likely to produce -
+  masters are built one call at a time and nothing asks where they land.
+- **Two identical instances at one point are a duplicate.** Same master, same
+  size, same box: delete one. Separating them invents a position.
+- **Reparenting re-flows.** `node.reparent` into an auto-layout parent moves the
+  layer into the stack. To keep a chosen position inside that parent, set
+  `absolute:true` and the `x`/`y` in the same call.
 - Component masters live on the `_components` page; screens use instances, and no
   second `Button` set or `HB/Color` collection is created when one exists.
 - Every color and every text fill is bound to an `HB/Color` variable with Light
